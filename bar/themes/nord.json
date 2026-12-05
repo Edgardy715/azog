@@ -1,0 +1,24 @@
+{
+  "id": "nord",
+  "name": "Nord",
+  "kind": "dark",
+  "credit": "Arctic Ice Studio y Sven Greb, MIT · github.com/nordtheme/nord",
+  "palette": {
+    "background": "#2e3440",
+    "surface": "#3b4252",
+    "low": "#2e3440",
+    "high": "#434c5e",
+    "muted": "#4c566a",
+    "foreground": "#eceff4",
+    "subtle": "#d8dee9",
+    "primary": "#88c0d0",
+    "secondary": "#81a1c1",
+    "tertiary": "#a3be8c",
+    "red": "#bf616a",
+    "green": "#a3be8c",
+    "yellow": "#ebcb8b",
+    "magenta": "#b48ead",
+    "cyan": "#8fbcbb"
+  },
+  "wallpapers": "wallpapers/nord.json"
+}

@@ -1,0 +1,31 @@
+# Build products and generated Qt modules
+**/target/
+/build/
+wpscan/build/
+wpscan/Wpscan/
+*.so
+*.so.*
+*.o
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+# Local state and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.venv/
+.idea/
+.vscode/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+.pareja/
+PROJECT_MEMORY.md
+TASK_STATE.md
+nvim.log
+:memory:.ses
+# Keep compiled QML shader resources: they are runtime assets, not local builds.
+graphify-out/

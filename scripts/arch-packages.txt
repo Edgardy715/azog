@@ -1,0 +1,21 @@
+# Arch Linux packages for a complete Azog desktop (official repositories only).
+# Installed by `./install.sh --full` or `--deps`; also usable directly:
+#   grep -v '^#' scripts/arch-packages.txt | sudo pacman -S --needed -
+# Build tools for Wpscan and the native helpers
+base-devel cmake ninja git python rust
+# Compositor, shell and Qt
+hyprland hypridle hyprlock quickshell xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+qt6-base qt6-declarative qt6-svg qt6-wayland qt6-5compat
+# Palette, wallpaper and media
+matugen awww imagemagick jq playerctl wl-clipboard cliphist cava grim slurp
+# Audio, network, power and devices
+pipewire pipewire-pulse wireplumber libpulse rtkit
+networkmanager brightnessctl power-profiles-daemon upower bluez bluez-utils udisks2
+# Session services
+sddm libnotify polkit gnome-keyring xdg-utils ffmpegthumbnailer pacman-contrib util-linux
+# Fonts and icons (Google Sans Flex and Rubik are bundled in assets/fonts)
+fontconfig adwaita-icon-theme ttf-jetbrains-mono-nerd inter-font noto-fonts noto-fonts-emoji
+# Everyday applications
+kitty nano firefox
+# Terminal profile: Fish or Zsh (picked in the first-run setup) + Starship prompt, Fastfetch, and Neovim (LazyVim) with its tools
+fish zsh zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search zsh-completions starship fastfetch zoxide eza bat fzf neovim ripgrep fd unzip nodejs npm tree-sitter-cli shfmt

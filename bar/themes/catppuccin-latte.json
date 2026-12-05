@@ -1,0 +1,24 @@
+{
+  "id": "catppuccin-latte",
+  "name": "Catppuccin Latte",
+  "kind": "light",
+  "credit": "Catppuccin, MIT · github.com/catppuccin/catppuccin",
+  "palette": {
+    "background": "#eff1f5",
+    "surface": "#ccd0da",
+    "low": "#e6e9ef",
+    "high": "#bcc0cc",
+    "muted": "#acb0be",
+    "foreground": "#4c4f69",
+    "subtle": "#5c5f77",
+    "primary": "#8839ef",
+    "secondary": "#1e66f5",
+    "tertiary": "#209fb5",
+    "red": "#d20f39",
+    "green": "#40a02b",
+    "yellow": "#df8e1d",
+    "magenta": "#ea76cb",
+    "cyan": "#179299"
+  },
+  "wallpapers": "wallpapers/catppuccin-latte.json"
+}

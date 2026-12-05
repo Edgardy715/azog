@@ -1,0 +1,24 @@
+{
+  "id": "one-dark",
+  "name": "One Dark",
+  "kind": "dark",
+  "credit": "GitHub y colaboradores de Atom, MIT · github.com/atom/one-dark-syntax",
+  "palette": {
+    "background": "#282c34",
+    "surface": "#2c313a",
+    "low": "#21252b",
+    "high": "#3e4451",
+    "muted": "#4b5263",
+    "foreground": "#abb2bf",
+    "subtle": "#828997",
+    "primary": "#61afef",
+    "secondary": "#c678dd",
+    "tertiary": "#98c379",
+    "red": "#e06c75",
+    "green": "#98c379",
+    "yellow": "#e5c07b",
+    "magenta": "#c678dd",
+    "cyan": "#56b6c2"
+  },
+  "wallpapers": "wallpapers/one-dark.json"
+}

@@ -1,0 +1,199 @@
+{
+  "theme": "gruvbox-dark",
+  "provider": "wallhaven.cc",
+  "note": "Catálogo de enlaces. Las imágenes pertenecen a sus autores y no se incluyen en el repositorio; se descargan bajo demanda.",
+  "wallpapers": [
+    {
+      "id": "5y5537",
+      "source": "https://wallhaven.cc/w/5y5537",
+      "file": "https://w.wallhaven.cc/full/5y/wallhaven-5y5537.png",
+      "thumb": "https://th.wallhaven.cc/small/5y/5y5537.jpg",
+      "uploader": "holyterror7970",
+      "resolution": "5760x3240",
+      "colors": [
+        "#424153",
+        "#e7d8b1",
+        "#999999",
+        "#cccccc",
+        "#996633"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "xe8wgd",
+      "source": "https://wallhaven.cc/w/xe8wgd",
+      "file": "https://w.wallhaven.cc/full/xe/wallhaven-xe8wgd.png",
+      "thumb": "https://th.wallhaven.cc/small/xe/xe8wgd.jpg",
+      "uploader": "thedrexter",
+      "resolution": "2560x1440",
+      "colors": [
+        "#e7d8b1",
+        "#424153",
+        "#999999",
+        "#996633",
+        "#000000"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "ogd28l",
+      "source": "https://wallhaven.cc/w/ogd28l",
+      "file": "https://w.wallhaven.cc/full/og/wallhaven-ogd28l.png",
+      "thumb": "https://th.wallhaven.cc/small/og/ogd28l.jpg",
+      "uploader": "Gone65478",
+      "resolution": "2880x1620",
+      "colors": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#663300",
+        "#cccc33"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "pow9e3",
+      "source": "https://wallhaven.cc/w/pow9e3",
+      "file": "https://w.wallhaven.cc/full/po/wallhaven-pow9e3.png",
+      "thumb": "https://th.wallhaven.cc/small/po/pow9e3.jpg",
+      "uploader": "holyterror7970",
+      "resolution": "5760x3240",
+      "colors": [
+        "#424153",
+        "#999999",
+        "#e7d8b1",
+        "#cccccc",
+        "#000000"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "nz3rqj",
+      "source": "https://wallhaven.cc/w/nz3rqj",
+      "file": "https://w.wallhaven.cc/full/nz/wallhaven-nz3rqj.jpg",
+      "thumb": "https://th.wallhaven.cc/small/nz/nz3rqj.jpg",
+      "uploader": "Javalonte",
+      "resolution": "3840x2160",
+      "colors": [
+        "#424153",
+        "#000000",
+        "#663300",
+        "#999999",
+        "#cccccc"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "3zr7xy",
+      "source": "https://wallhaven.cc/w/3zr7xy",
+      "file": "https://w.wallhaven.cc/full/3z/wallhaven-3zr7xy.png",
+      "thumb": "https://th.wallhaven.cc/small/3z/3zr7xy.jpg",
+      "uploader": "Fratch",
+      "resolution": "3840x2160",
+      "colors": [
+        "#cc6633",
+        "#000000",
+        "#ffcc33",
+        "#424153",
+        "#e7d8b1"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "3zjgr3",
+      "source": "https://wallhaven.cc/w/3zjgr3",
+      "file": "https://w.wallhaven.cc/full/3z/wallhaven-3zjgr3.jpg",
+      "thumb": "https://th.wallhaven.cc/small/3z/3zjgr3.jpg",
+      "uploader": "barkeeper324",
+      "resolution": "3841x2160",
+      "colors": [
+        "#424153",
+        "#999999",
+        "#663300",
+        "#000000",
+        "#996633"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "2ymlgx",
+      "source": "https://wallhaven.cc/w/2ymlgx",
+      "file": "https://w.wallhaven.cc/full/2y/wallhaven-2ymlgx.jpg",
+      "thumb": "https://th.wallhaven.cc/small/2y/2ymlgx.jpg",
+      "uploader": "jrmnt",
+      "resolution": "3696x2079",
+      "colors": [
+        "#424153",
+        "#999999",
+        "#e7d8b1",
+        "#663399",
+        "#cccccc"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "o5mv8m",
+      "source": "https://wallhaven.cc/w/o5mv8m",
+      "file": "https://w.wallhaven.cc/full/o5/wallhaven-o5mv8m.jpg",
+      "thumb": "https://th.wallhaven.cc/small/o5/o5mv8m.jpg",
+      "uploader": "flamespeedy",
+      "resolution": "3500x1968",
+      "colors": [
+        "#ffcc33",
+        "#000000",
+        "#cc6633",
+        "#424153",
+        "#663300"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "rrlwv1",
+      "source": "https://wallhaven.cc/w/rrlwv1",
+      "file": "https://w.wallhaven.cc/full/rr/wallhaven-rrlwv1.jpg",
+      "thumb": "https://th.wallhaven.cc/small/rr/rrlwv1.jpg",
+      "uploader": "Petunai42",
+      "resolution": "5038x2834",
+      "colors": [
+        "#424153",
+        "#999999",
+        "#000000",
+        "#e7d8b1",
+        "#996633"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "6lyx7q",
+      "source": "https://wallhaven.cc/w/6lyx7q",
+      "file": "https://w.wallhaven.cc/full/6l/wallhaven-6lyx7q.png",
+      "thumb": "https://th.wallhaven.cc/small/6l/6lyx7q.jpg",
+      "uploader": "FreshCakeWTF",
+      "resolution": "3840x2160",
+      "colors": [
+        "#424153",
+        "#000000",
+        "#996633",
+        "#999999",
+        "#663300"
+      ],
+      "purity": "sfw"
+    },
+    {
+      "id": "yqvj5g",
+      "source": "https://wallhaven.cc/w/yqvj5g",
+      "file": "https://w.wallhaven.cc/full/yq/wallhaven-yqvj5g.jpg",
+      "thumb": "https://th.wallhaven.cc/small/yq/yqvj5g.jpg",
+      "uploader": "Pc7",
+      "resolution": "6144x3456",
+      "colors": [
+        "#000000",
+        "#424153",
+        "#996633",
+        "#663300",
+        "#cc6633"
+      ],
+      "purity": "sfw"
+    }
+  ]
+}

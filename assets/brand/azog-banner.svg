@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+<title id="title">Azog — a desktop in a liquid state</title>
+<desc id="desc">Silver mercury forms converge around a black bead on a dark graphite field, with a cinnabar-colored accent and typographic Azog wordmark. Conceptual brand artwork.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#11171d"/><stop offset="1" stop-color="#05070a"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#446c76" stop-opacity=".35"/><stop offset="1" stop-color="#13252c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#eef8fb"/><stop offset=".16" stop-color="#91b0bb"/><stop offset=".36" stop-color="#263e4b"/><stop offset=".49" stop-color="#d5e8ef"/><stop offset=".57" stop-color="#fafdfd"/><stop offset=".70" stop-color="#6a7d87"/><stop offset="1" stop-color="#182731"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#1c2c35"/><stop offset="1" stop-color="#080e13"/></linearGradient>
+ <linearGradient id="line"><stop stop-color="#94b9c6" stop-opacity=".02"/><stop offset=".5" stop-color="#b7d5df" stop-opacity=".7"/><stop offset="1" stop-color="#94b9c6" stop-opacity=".02"/></linearGradient>
+ <pattern id="grid" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M70 0H0V70" fill="none" stroke="#a9c4ce" stroke-opacity=".035"/></pattern>
+</defs>
+<rect width="1600" height="700" rx="24" fill="url(#bg)"/>
+<rect width="1600" height="700" rx="24" fill="url(#grid)"/>
+<ellipse cx="1170" cy="320" rx="460" ry="365" fill="url(#aura)"/>
+<g font-family="Inter,Arial,Helvetica,sans-serif">
+<text x="92" y="91" font-size="14" font-weight="600" letter-spacing="5" fill="#aac0c9">MERCURY / MOTION / DESKTOP</text>
+<text x="84" y="333" font-size="176" font-weight="700" letter-spacing="-11" fill="#e7eff3">Azog<tspan fill="#cd715d">.</tspan></text>
+<text x="94" y="399" font-size="32" letter-spacing="-.7" fill="#b8cbd2">A desktop in a liquid state.</text>
+<path d="M94 460H626" stroke="url(#line)"/>
+<text x="94" y="507" font-size="15" letter-spacing="3" fill="#859fa9">ONE BEAD. CONNECTED SURFACES.</text>
+<!-- A connected mercury body, intentionally illustrative rather than a UI capture. -->
+<path d="M1030 192C1030 124 1124 107 1174 157C1203 187 1200 228 1222 244C1246 264 1285 247 1322 264C1387 295 1382 372 1327 400C1295 417 1268 406 1242 431C1219 454 1229 483 1195 508C1154 539 1084 526 1070 479C1061 449 1082 426 1056 405C1030 383 985 406 953 373C906 326 935 257 990 246C1020 241 1031 221 1030 192Z" fill="url(#metal)" stroke="#d5e4e9" stroke-opacity=".35"/>
+<path d="M1053 182C1059 145 1120 136 1151 166" fill="none" stroke="#effafd" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+<rect x="980" y="283" width="338" height="82" rx="41" fill="url(#glass)" stroke="#c5dae3" stroke-opacity=".52"/>
+<path d="M1016 291H1278" stroke="url(#line)"/>
+<circle cx="1022" cy="324" r="6" fill="#c7745e"/>
+<path d="M1051 324H1064M1075 324H1088M1099 324H1112" stroke="#b5cdd5" stroke-width="4" stroke-linecap="round"/>
+<text x="1267" y="332" font-size="22" text-anchor="end" fill="#e3eef2">09:41</text>
+<circle cx="1390" cy="196" r="22" fill="url(#metal)"/>
+<circle cx="981" cy="481" r="13" fill="url(#metal)"/>
+<circle cx="1347" cy="493" r="6" fill="#cd715d"/>
+<text x="92" y="628" font-size="13" letter-spacing="2" fill="#7d959f">BEAD</text><text x="241" y="628" font-size="13" letter-spacing="2" fill="#7d959f">AMALGAM</text><text x="436" y="628" font-size="13" letter-spacing="2" fill="#7d959f">CRUCIBLE</text><text x="637" y="628" font-size="13" letter-spacing="2" fill="#cd8b79">CINNABAR</text>
+<text x="1498" y="628" text-anchor="end" font-size="12" letter-spacing="3" fill="#6c8792">HYPRLAND · QUICKSHELL</text>
+</g></svg>

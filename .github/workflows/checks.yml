@@ -1,0 +1,46 @@
+name: Source checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install check tools
+        run: sudo apt-get update && sudo apt-get install -y jq ripgrep
+      - name: Shell syntax
+        run: git ls-files -z '*.sh' | xargs -0 -r -n 1 bash -n
+      - name: Isolated installer tests
+        run: python3 scripts/test-install.py
+      - name: Migration runner
+        run: python3 scripts/test-migrate.py
+      - name: Snapshot before update
+        run: python3 scripts/test-snapshot.py
+      - name: Palette transactions
+        run: python3 scripts/test-matugen.py
+      - name: Settings and component contracts
+        run: sh bar/tests/verify-config.sh
+      - name: Palette and media contracts
+        run: |
+          node bar/tests/palette.cjs
+          node bar/tests/media-source.cjs
+          node bar/tests/lyrics.cjs
+          node bar/tests/timeline-print.cjs
+      - name: Hyprland helper contracts
+        run: |
+          python3 bar/scripts/test-hypr-binds.py
+          python3 bar/scripts/test-hypr-plugins.py
+      - name: Launcher safety with fake processes
+        run: |
+          python3 bar/tests/lockscreen-launcher.py
+          python3 bar/tests/nvidia-launcher.py
+          python3 bar/tests/azog-cli.py
+          python3 bar/tests/azog-hook.py
+      - name: Documentation links
+        run: python3 scripts/check-docs.py
+      - name: Interface translations
+        run: python3 scripts/check-i18n.py

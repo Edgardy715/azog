@@ -1,0 +1,24 @@
+{
+  "id": "ayu-mirage",
+  "name": "Ayu Mirage",
+  "kind": "dark",
+  "credit": "Ike Ku y colaboradores de Ayu, MIT · github.com/ayu-theme/ayu-colors",
+  "palette": {
+    "background": "#1f2430",
+    "surface": "#242936",
+    "low": "#1c212b",
+    "high": "#2b3345",
+    "muted": "#5c6773",
+    "foreground": "#cccac2",
+    "subtle": "#b8cfe6",
+    "primary": "#ffcc66",
+    "secondary": "#73d0ff",
+    "tertiary": "#d5ff80",
+    "red": "#f28779",
+    "green": "#d5ff80",
+    "yellow": "#ffd173",
+    "magenta": "#dfbfff",
+    "cyan": "#95e6cb"
+  },
+  "wallpapers": "wallpapers/ayu-mirage.json"
+}

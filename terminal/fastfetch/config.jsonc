@@ -1,0 +1,50 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.69.0/doc/json_schema.json",
+  "logo": {
+    "type": "none"
+  },
+  "display": {
+    "separator": "  ",
+    "color": {
+      "keys": "white",
+      "output": "default"
+    },
+    "key": {
+      "width": 14
+    },
+    "brightColor": false,
+    "pipe": false,
+    "percent": {
+      "type": 1
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "os",
+      "key": "System",
+      "format": "{name}"
+    },
+    {
+      "type": "wm",
+      "key": "Desktop",
+      "format": "{pretty-name} · {protocol-name}"
+    },
+    {
+      "type": "memory",
+      "key": "Memory",
+      "format": "{used} / {total} · {percentage}"
+    },
+    {
+      "type": "uptime",
+      "key": "Uptime",
+      "format": "{?days}{days}d {?}{hours}h {minutes}m"
+    },
+    {
+      "type": "battery",
+      "key": "Battery",
+      "format": "{capacity}{?status} · {status}{?}"
+    },
+    "break"
+  ]
+}

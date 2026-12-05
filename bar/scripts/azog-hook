@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Runs the user's hook for an Azog event, if there is one, without waiting for it.
+#   azog-hook <event> [args...]
+# Hooks live in ~/.config/azog/hooks/: an executable file named after the event, and/or
+# executables inside <event>.d/ (run in name order). Events: theme-set <theme>,
+# wallpaper-set <path>, lock, unlock, post-update.
+# Each hook runs detached with AZOG_HOOK=<event>; its output goes to
+# ~/.local/state/azog/hooks.log. A missing or failing hook never stops what Azog was doing.
+set -u
+event="${1:-}"
+[[ "$event" =~ ^[a-z][a-z0-9-]*$ ]] || { echo "usage: azog-hook <event> [args...]" >&2; exit 2; }
+shift
+folder="${XDG_CONFIG_HOME:-$HOME/.config}/azog/hooks"
+[[ -d "$folder" ]] || exit 0
+
+hooks=()
+[[ -f "$folder/$event" && -x "$folder/$event" ]] && hooks+=("$folder/$event")
+if [[ -d "$folder/$event.d" ]]; then
+    for hook in "$folder/$event.d"/*; do
+        [[ -f "$hook" && -x "$hook" ]] && hooks+=("$hook")
+    done
+fi
+(( ${#hooks[@]} )) || exit 0
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/azog"
+mkdir -p -- "$state" 2>/dev/null
+log="$state/hooks.log"
+[[ -w "$state" ]] || log=/dev/null
+# Keep the log small: the last few hundred lines are enough to see why a hook failed.
+if [[ -f "$log" ]] && (( $(wc -l < "$log") > 2000 )); then
+    tail -n 500 -- "$log" > "$log.tmp" 2>/dev/null && mv -f -- "$log.tmp" "$log"
+fi
+
+for hook in "${hooks[@]}"; do
+    printf '%s %s %s\n' "$(date '+%F %T')" "$event" "$hook" >> "$log"
+    if [[ -n "${AZOG_HOOK_WAIT:-}" ]]; then
+        AZOG_HOOK="$event" "$hook" "$@" >> "$log" 2>&1 < /dev/null
+    else
+        AZOG_HOOK="$event" setsid -f "$hook" "$@" >> "$log" 2>&1 < /dev/null
+    fi
+done
+exit 0

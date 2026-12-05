@@ -1,0 +1,28 @@
+#!/bin/sh
+# Launcher for Azog Files: opens $1 (default: $HOME). The explorer runs as its own Quickshell
+# process (bar/files-app.qml), so it never shares a crash with the shell. A running instance is
+# reused through IPC; otherwise a new one starts detached with the path in AZOG_FILES_OPEN.
+# `--shell` first: open it as the pill's surface in the running shell (it morphs out of the pill);
+# falls back to the stand-alone process when the shell does not answer.
+# Used by azog-files.desktop (xdg-open inode/directory) and keybinds.
+via_shell=0
+if [ "${1:-}" = "--shell" ]; then via_shell=1; shift; fi
+noarg=$(( $# == 0 ))   # --shell without a path toggles the surface (same key opens and closes)
+target=${1:-$HOME}
+case $target in
+    file://*)
+        # file:// URI: drop the scheme and decode %xx (python3 keeps the bytes exact).
+        target=$(python3 -c 'import sys, urllib.parse; sys.stdout.write(urllib.parse.unquote(sys.argv[1][7:]))' "$target") || exit 1 ;;
+esac
+[ -e "$target" ] || { echo "azog-files: no existe: $target" >&2; exit 1; }
+case $target in /*) ;; *) target=$(realpath -s -- "$target") || exit 1 ;; esac
+# The surface opens folders only: a file opens its parent.
+if [ "$noarg" = 1 ]; then arg=""; elif [ -d "$target" ]; then arg=$target; else arg=$(dirname -- "$target"); fi
+if [ "$via_shell" = 1 ] && qs -c azog ipc call azog files "$arg" >/dev/null 2>&1; then exit 0; fi
+app=$(dirname -- "$(realpath -- "$0")")/../files-app.qml
+app=$(realpath -- "$app") || exit 1
+# Same compiled modules (Wpscan) as start-azog.sh: the shell singletons import them.
+qml_plugins="${XDG_DATA_HOME:-$HOME/.local/share}/azog/qml"
+[ -d "$qml_plugins/Wpscan" ] && export QML_IMPORT_PATH="$qml_plugins${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+if qs -p "$app" ipc call files open "$target" >/dev/null 2>&1; then exit 0; fi
+AZOG_FILES_OPEN=$target exec qs -p "$app" -n -d

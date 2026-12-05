@@ -1,0 +1,28 @@
+#!/bin/sh
+# Registers Azog Files as the folder handler, org.freedesktop.FileManager1 and the FileChooser
+# portal backend for this user (nothing system-wide). `--uninstall` reverts it.
+set -e
+bar=$(cd "$(dirname "$0")/.." && pwd)
+data=${XDG_DATA_HOME:-$HOME/.local/share}; conf=${XDG_CONFIG_HOME:-$HOME/.config}
+svc="$bar/services/azog_portal.py"
+if [ "$1" = "--uninstall" ]; then
+    rm -f "$data/applications/azog-files.desktop" "$data/dbus-1/services/org.freedesktop.FileManager1.service" \
+        "$data/dbus-1/services/org.freedesktop.impl.portal.desktop.azog.service" "$data/xdg-desktop-portal/portals/azog.portal" \
+        "$conf/xdg-desktop-portal/hyprland-portals.conf"
+    systemctl --user restart xdg-desktop-portal 2>/dev/null || true
+    exit 0
+fi
+install -d "$data/applications"
+sed "s|@BAR@|$bar|" "$bar/assets/azog-files.desktop" > "$data/applications/azog-files.desktop"
+xdg-mime default azog-files.desktop inode/directory
+for n in org.freedesktop.FileManager1 org.freedesktop.impl.portal.desktop.azog; do
+    install -d "$data/dbus-1/services"
+    printf '[D-BUS Service]\nName=%s\nExec=/usr/bin/python3 %s\n' "$n" "$svc" > "$data/dbus-1/services/$n.service"
+done
+install -Dm644 "$bar/assets/portal/azog.portal" "$data/xdg-desktop-portal/portals/azog.portal"
+if [ -e "$conf/xdg-desktop-portal/hyprland-portals.conf" ] && ! cmp -s "$bar/assets/portal/hyprland-portals.conf" "$conf/xdg-desktop-portal/hyprland-portals.conf"; then
+    echo "ya existe $conf/xdg-desktop-portal/hyprland-portals.conf; añade FileChooser=azog a mano" >&2
+else
+    install -Dm644 "$bar/assets/portal/hyprland-portals.conf" "$conf/xdg-desktop-portal/hyprland-portals.conf"
+fi
+systemctl --user restart xdg-desktop-portal 2>/dev/null || true

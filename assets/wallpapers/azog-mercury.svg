@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+<!-- Azog default wallpaper: a connected mercury body on graphite. Brand artwork, MIT with the repository. -->
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#141c23"/><stop offset=".55" stop-color="#0b1015"/><stop offset="1" stop-color="#05070a"/></linearGradient>
+ <radialGradient id="aura" cx=".5" cy=".5" r=".5"><stop stop-color="#4f7d88" stop-opacity=".42"/><stop offset=".55" stop-color="#22404a" stop-opacity=".16"/><stop offset="1" stop-color="#13252c" stop-opacity="0"/></radialGradient>
+ <radialGradient id="ember" cx=".5" cy=".5" r=".5"><stop stop-color="#cd715d" stop-opacity=".22"/><stop offset="1" stop-color="#cd715d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#eef8fb"/><stop offset=".16" stop-color="#91b0bb"/><stop offset=".36" stop-color="#263e4b"/><stop offset=".49" stop-color="#d5e8ef"/><stop offset=".57" stop-color="#fafdfd"/><stop offset=".70" stop-color="#6a7d87"/><stop offset="1" stop-color="#182731"/></linearGradient>
+ <pattern id="grid" width="96" height="96" patternUnits="userSpaceOnUse"><path d="M96 0H0V96" fill="none" stroke="#a9c4ce" stroke-opacity=".03"/></pattern>
+ <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="2560" height="1440" fill="url(#bg)"/>
+<rect width="2560" height="1440" fill="url(#grid)"/>
+<ellipse cx="1560" cy="740" rx="1050" ry="820" fill="url(#aura)"/>
+<ellipse cx="2050" cy="1120" rx="520" ry="380" fill="url(#ember)"/>
+<g transform="translate(1560 760) scale(2.15) translate(-1140 -350)">
+ <path d="M1030 192C1030 124 1124 107 1174 157C1203 187 1200 228 1222 244C1246 264 1285 247 1322 264C1387 295 1382 372 1327 400C1295 417 1268 406 1242 431C1219 454 1229 483 1195 508C1154 539 1084 526 1070 479C1061 449 1082 426 1056 405C1030 383 985 406 953 373C906 326 935 257 990 246C1020 241 1031 221 1030 192Z" fill="#000" opacity=".45" filter="url(#soft)" transform="translate(14 26)"/>
+ <path d="M1030 192C1030 124 1124 107 1174 157C1203 187 1200 228 1222 244C1246 264 1285 247 1322 264C1387 295 1382 372 1327 400C1295 417 1268 406 1242 431C1219 454 1229 483 1195 508C1154 539 1084 526 1070 479C1061 449 1082 426 1056 405C1030 383 985 406 953 373C906 326 935 257 990 246C1020 241 1031 221 1030 192Z" fill="url(#metal)" stroke="#d5e4e9" stroke-opacity=".35"/>
+ <path d="M1053 182C1059 145 1120 136 1151 166" fill="none" stroke="#effafd" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="1390" cy="196" r="22" fill="url(#metal)"/>
+ <circle cx="981" cy="481" r="13" fill="url(#metal)"/>
+ <circle cx="1347" cy="493" r="6" fill="#cd715d"/>
+</g>
+<circle cx="640" cy="1110" r="9" fill="url(#metal)" opacity=".8"/>
+<circle cx="2230" cy="300" r="5" fill="url(#metal)" opacity=".7"/>
+</svg>

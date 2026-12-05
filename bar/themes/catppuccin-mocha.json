@@ -1,0 +1,24 @@
+{
+  "id": "catppuccin-mocha",
+  "name": "Catppuccin Mocha",
+  "kind": "dark",
+  "credit": "Catppuccin, MIT · github.com/catppuccin/catppuccin",
+  "palette": {
+    "background": "#1e1e2e",
+    "surface": "#313244",
+    "low": "#181825",
+    "high": "#45475a",
+    "muted": "#585b70",
+    "foreground": "#cdd6f4",
+    "subtle": "#a6adc8",
+    "primary": "#cba6f7",
+    "secondary": "#89b4fa",
+    "tertiary": "#a6e3a1",
+    "red": "#f38ba8",
+    "green": "#a6e3a1",
+    "yellow": "#f9e2af",
+    "magenta": "#f5c2e7",
+    "cyan": "#94e2d5"
+  },
+  "wallpapers": "wallpapers/catppuccin-mocha.json"
+}

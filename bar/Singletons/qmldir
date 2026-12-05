@@ -1,0 +1,49 @@
+singleton Motion Motion.qml
+singleton SurfaceGeometry SurfaceGeometry.qml
+singleton Config Config.qml
+singleton Agenda Agenda.qml
+singleton SystemUpdates SystemUpdates.qml
+singleton DisplaySettings DisplaySettings.qml
+singleton HyprlandSettings HyprlandSettings.qml
+singleton HyprlandPlugins HyprlandPlugins.qml
+singleton HyprlandBinds HyprlandBinds.qml
+singleton IslaPalette IslaPalette.qml
+singleton Theme Theme.qml
+singleton Flags Flags.qml
+singleton Players Players.qml
+singleton WinMap WinMap.qml
+singleton Cava Cava.qml
+singleton Notifs Notifs.qml
+singleton Wallpapers Wallpapers.qml
+singleton Icons Icons.qml
+singleton Apps Apps.qml
+singleton Brightness Brightness.qml
+singleton KeepAwake KeepAwake.qml
+singleton NightLight NightLight.qml
+singleton Session Session.qml
+singleton SystemMenu SystemMenu.qml
+singleton Auth Auth.qml
+singleton DesktopStatus DesktopStatus.qml
+singleton Nmcli Nmcli.qml
+# NotifData NO es singleton: es un tipo instanciable (uno por notificación, vía
+# notifComp.createObject). Mismo patrón que NotifCard en components/ (plain type 1.0).
+NotifData 1.0 NotifData.qml
+
+singleton MediaPalette MediaPalette.qml
+singleton FocusSession FocusSession.qml
+singleton Recording Recording.qml
+singleton Screenshot 1.0 Screenshot.qml
+
+singleton AmbientClock AmbientClock.qml
+singleton GlowClock GlowClock.qml
+singleton I18n I18n.qml
+singleton Regional Regional.qml
+
+singleton Activities 1.0 Activities.qml
+singleton DeviceMoments 1.0 DeviceMoments.qml
+singleton FileOps FileOps.qml
+singleton PerfCenter PerfCenter.qml
+singleton FilesCenter FilesCenter.qml
+singleton WindowSwitcher WindowSwitcher.qml
+singleton Themes Themes.qml
+singleton ThemeWallpapers ThemeWallpapers.qml

@@ -1,0 +1,24 @@
+{
+  "id": "dracula",
+  "name": "Dracula",
+  "kind": "dark",
+  "credit": "Zeno Rocha y Dracula, MIT · github.com/dracula/dracula-theme",
+  "palette": {
+    "background": "#282a36",
+    "surface": "#44475a",
+    "low": "#21222c",
+    "high": "#44475a",
+    "muted": "#6272a4",
+    "foreground": "#f8f8f2",
+    "subtle": "#f8f8f2",
+    "primary": "#bd93f9",
+    "secondary": "#ff79c6",
+    "tertiary": "#50fa7b",
+    "red": "#ff5555",
+    "green": "#50fa7b",
+    "yellow": "#f1fa8c",
+    "magenta": "#ff79c6",
+    "cyan": "#8be9fd"
+  },
+  "wallpapers": "wallpapers/dracula.json"
+}

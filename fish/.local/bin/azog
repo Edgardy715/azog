@@ -1,0 +1,166 @@
+#!/usr/bin/env bash
+# The azog command: starts the shell and drives it while it runs.
+#   azog                  start the shell (one instance)
+#   azog setup            open the first-run setup        azog preview   try it in a window, nothing saved
+#   azog launcher         open a surface (see `azog help`)
+#   azog reload           reload the shell                azog lock      lock the session
+set -euo pipefail
+
+# The checkout this command belongs to: ~/.local/bin/azog links to <repo>/fish/.local/bin/azog.
+repo="$(cd -- "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/../../.." && pwd)"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/azog"
+
+usage() {
+    cat <<'HELP'
+azog [start]               start the shell (one instance)
+azog setup                open the first-run setup on the focused monitor
+azog preview              try the setup in a window; nothing is saved or applied
+azog welcome              replay the welcome tour
+azog reload               reload the running shell
+azog colors               reload the wallpaper palette
+azog lock                 lock the session
+
+Surfaces (toggle):
+azog launcher | wallpaper | notifs | utils | connectivity | mixer | shortcuts
+azog clipboard | session | overview | media | calendar | settings | hide
+azog menu                 system menu: style, capture, toggles, tools, system, session
+azog files [folder]       file explorer
+azog perf [page]          performance center (overview, processes, shell)
+
+azog theme list|current|next|set <theme>
+azog wallpaper next|prev|random|current|list|set <image> [monitor]
+azog wallpaper follow <monitor>   the monitor shows the shared wallpaper again
+azog screenshot [region|screen]
+azog dnd toggle|on|off      do not disturb
+azog notifs clear          dismiss every notification
+azog session lock|logout|suspend|hibernate|reboot|shutdown
+azog snapshot [description]   snapper snapshot now (btrfs)
+azog brightness up|down|step <percent>
+azog keepawake toggle|on|off
+azog config schema|catalog|get|validate <json>|update <json>|save|discard|reload
+azog check                verify installed links and prerequisites
+azog update               update the source checkout and rebuild
+azog migrate [--status|--dry-run|--skip N]   run pending one-time fixes after an update
+azog hook <event> [args...]             run your hook for an event now (see docs/HOOKS.md)
+azog ipc <target> <function> [args...]   any IPC call, for scripts
+azog run <script> [args...]             run a helper from the checkout's scripts/ folder
+HELP
+}
+
+qs_cmd() { exec qs -c azog "$@"; }
+call() { qs_cmd ipc call "$@"; }
+
+need_shell() {
+    [[ -e "$config" ]] || { echo "azog: the shell is not linked yet; run $repo/install.sh" >&2; exit 1; }
+}
+
+# Help is always azog's own, wherever it appears; Quickshell's help is never shown.
+for word in "$@"; do
+    case "$word" in --help|-h|help) usage; exit 0 ;; esac
+done
+
+# Only these Quickshell flags pass through to the shell at start; anything else is an error.
+start_shell() {
+    for flag in "$@"; do
+        case "$flag" in
+            --no-duplicate|-d|--daemonize|-v|--verbose|-vv) ;;
+            *) echo "azog: unknown option '$flag'. Run azog help." >&2; exit 2 ;;
+        esac
+    done
+    need_shell
+    exec "$repo/scripts/start-azog.sh" "$@"
+}
+
+cmd="${1:-start}"
+(( $# )) && shift
+case "$cmd" in
+    start)    start_shell "$@" ;;
+    -*)       start_shell "$cmd" "$@" ;;
+    preview)  exec "$repo/scripts/start-azog.sh" --setup-preview ;;
+    setup|welcome|reload|hide|settings) need_shell; call azog "$cmd" ;;
+    colors)   need_shell; call azog reloadColors ;;
+    lock)     exec "$repo/fish/.local/bin/azog-lock" "$@" ;;
+    theme)
+        need_shell
+        case "${1:-}" in
+            list|current|next) call theme "$1" ;;
+            set) call theme set "${2:?azog theme set <theme> (see azog theme list)}" ;;
+            *) echo "usage: azog theme list|current|next|set <theme>" >&2; exit 2 ;;
+        esac ;;
+    wallpaper)
+        need_shell
+        case "${1:-}" in
+            "") call azog wallpaper "" ;;
+            next|random|current|list) call wallpaper "$1" ;;
+            prev|previous) call wallpaper previous ;;
+            set)
+                image="$(realpath -e -- "${2:?azog wallpaper set <image> [monitor]}")" || exit 1
+                if [[ -n "${3:-}" ]]; then call wallpaper setOn "$image" "$3"; else call wallpaper set "$image"; fi ;;
+            follow) call wallpaper follow "${2:?azog wallpaper follow <monitor>}" ;;
+            monitors) call wallpaper monitors ;;
+            *)  # A monitor name (DP-1, eDP-1, HDMI-A-1) opens the picker there, as before.
+                [[ "$1" =~ ^[A-Za-z][A-Za-z0-9._]*(-[A-Za-z0-9]+)+$ ]] && call azog wallpaper "$1"
+                echo "usage: azog wallpaper [next|prev|random|current|list|set <image>]" >&2; exit 2 ;;
+        esac ;;
+    screenshot)
+        need_shell
+        case "${1:-region}" in
+            region|screen) call azog screenshot "${1:-region}" ;;
+            *) echo "usage: azog screenshot [region|screen]" >&2; exit 2 ;;
+        esac ;;
+    dnd)
+        need_shell
+        case "${1:-}" in
+            toggle) call notifctl toggleDnd ;;
+            on) call notifctl enableDnd ;;
+            off) call notifctl disableDnd ;;
+            *) echo "usage: azog dnd toggle|on|off" >&2; exit 2 ;;
+        esac ;;
+    notifs)
+        need_shell
+        if [[ "${1:-}" == clear ]]; then call notifctl clear; else call azog notifs "${1:-}"; fi ;;
+    session)
+        need_shell
+        case "${1:-}" in
+            lock|logout|suspend|hibernate|reboot|shutdown) call session "$1" ;;
+            *) call azog session "${1:-}" ;;
+        esac ;;
+    snapshot) exec "$repo/scripts/snapshot.sh" "${1:-Azog: manual}" ;;
+    menu)     need_shell; call azog menu "${1:-}" ;;
+    launcher|utils|connectivity|mixer|shortcuts|clipboard|overview|media|calendar)
+              need_shell; call azog "$cmd" "${1:-}" ;;
+    files)    need_shell; call azog files "${1:-}" ;;
+    perf)     need_shell; call perf open "${1:-}" ;;
+    brightness)
+        need_shell
+        case "${1:-}" in
+            up|down) call brightness "$1" ;;
+            step) call brightness step "${2:?azog brightness step <percent>}" ;;
+            *) echo "usage: azog brightness up|down|step <percent>" >&2; exit 2 ;;
+        esac ;;
+    keepawake)
+        need_shell
+        case "${1:-}" in
+            toggle) call keepAwake toggle ;;
+            on) call keepAwake enable ;;
+            off) call keepAwake disable ;;
+            *) echo "usage: azog keepawake toggle|on|off" >&2; exit 2 ;;
+        esac ;;
+    config)
+        need_shell
+        case "${1:-}" in
+            schema|catalog|get|save|discard|reload) call settings "$1" ;;
+            update|validate) call settings "$1" "${2:?azog config $1 <json>}" ;;
+            *) echo "usage: azog config schema|catalog|get|validate <json>|update <json>|save|discard|reload" >&2; exit 2 ;;
+        esac ;;
+    check)    exec "$repo/install.sh" --check "$@" ;;
+    update)   exec "$repo/scripts/update.sh" "$@" ;;
+    migrate)  exec python3 "$repo/scripts/migrate.py" "$@" ;;
+    hook)     AZOG_HOOK_WAIT=1 exec "$repo/bar/scripts/azog-hook" "$@" ;;
+    run)
+        name="${1:?azog run <script> [args...]}"; shift
+        [[ "$name" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && -f "$repo/scripts/$name" ]] || { echo "azog: no helper named '$name'" >&2; exit 2; }
+        exec "$repo/scripts/$name" "$@" ;;
+    ipc)      need_shell; (( $# >= 2 )) || { echo "usage: azog ipc <target> <function> [args...]" >&2; exit 2; }; call "$@" ;;
+    *)        echo "azog: unknown command '$cmd'. Run azog help." >&2; exit 2 ;;
+esac

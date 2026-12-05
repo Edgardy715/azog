@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<!-- Azog Files app icon. Brand artwork, MIT with the repository. -->
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1f2b33"/><stop offset="1" stop-color="#0a0f13"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#eef8fb"/><stop offset=".22" stop-color="#91b0bb"/><stop offset=".45" stop-color="#2c4552"/><stop offset=".6" stop-color="#e3f0f4"/><stop offset="1" stop-color="#3a4d57"/></linearGradient>
+</defs>
+<rect x="6" y="6" width="116" height="116" rx="30" fill="url(#bg)"/>
+<rect x="6.5" y="6.5" width="115" height="115" rx="29.5" fill="none" stroke="#c5dae3" stroke-opacity=".18"/>
+<path d="M28 44c0-5 4-9 9-9h17l8 8h29c5 0 9 4 9 9v32c0 5-4 9-9 9H37c-5 0-9-4-9-9z" fill="#5d727c"/>
+<path d="M28 54c0-5 4-9 9-9h54c5 0 9 4 9 9v30c0 5-4 9-9 9H37c-5 0-9-4-9-9z" fill="url(#metal)"/>
+<circle cx="88" cy="81" r="6" fill="#cd715d"/>
+</svg>

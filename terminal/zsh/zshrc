@@ -1,0 +1,178 @@
+# Azog Zsh profile: the same terminal as Azog's Fish profile (autosuggestions,
+# syntax highlighting, history search, menu completion, Starship, Fastfetch and
+# Matugen colors). Written once by the installer; it is yours to edit.
+
+[[ -o interactive ]] || return
+
+# ── History: large, shared between terminals, no duplicates ──────────────────
+HISTFILE=${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history
+[[ -d ${HISTFILE:h} ]] || mkdir -p -- "${HISTFILE:h}"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS HIST_VERIFY EXTENDED_HISTORY
+setopt AUTO_CD INTERACTIVE_COMMENTS NO_BEEP
+
+# ── Completion: menu you can move through, case and typo tolerant ────────────
+[[ -d /usr/share/zsh/site-functions ]] && fpath=(/usr/share/zsh/site-functions $fpath)
+autoload -Uz compinit
+_azog_cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh
+[[ -d $_azog_cache ]] || mkdir -p -- "$_azog_cache"
+compinit -d "$_azog_cache/zcompdump"
+zmodload zsh/complist
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{8}%d%f'
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "$_azog_cache/compcache"
+setopt COMPLETE_IN_WORD ALWAYS_TO_END
+
+# ── Keys: Emacs bindings like Fish, word jumps, Shift+Tab goes back ──────────
+bindkey -e
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[3~' delete-char
+bindkey -M menuselect '^[[Z' reverse-menu-complete
+
+# ── Fish-style plugins (Arch packages; each is skipped when missing) ─────────
+_azog_plugins=/usr/share/zsh/plugins
+# Matugen colors first, so the plugins pick them up.
+_azog_colors=${XDG_CACHE_HOME:-$HOME/.cache}/matugen/outputs/colors.zsh
+[[ -r $_azog_colors ]] && source "$_azog_colors"
+if [[ -r $_azog_plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+    source "$_azog_plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    bindkey '^[[1;3C' forward-word   # Alt+→ takes one word of the suggestion, as in Fish
+fi
+[[ -r $_azog_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] \
+    && source "$_azog_plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+if [[ -r $_azog_plugins/zsh-history-substring-search/zsh-history-substring-search.zsh ]]; then
+    source "$_azog_plugins/zsh-history-substring-search/zsh-history-substring-search.zsh"
+    # ↑ and ↓ search history for what is typed, as in Fish
+    bindkey '^[[A' history-substring-search-up
+    bindkey '^[[B' history-substring-search-down
+    bindkey '^[OA' history-substring-search-up
+    bindkey '^[OB' history-substring-search-down
+fi
+
+# ── Matugen + Starship: colors follow the wallpaper, live ────────────────────
+_azog_matugen_apply() {
+    local config=${XDG_CONFIG_HOME:-$HOME/.config} cache=${XDG_CACHE_HOME:-$HOME/.cache}
+    [[ -r $_azog_colors ]] && source "$_azog_colors"
+    if python3 "$config/starship/matugen.py" 2>/dev/null; then
+        export STARSHIP_CONFIG=$cache/starship/matugen.toml
+    fi
+    if [[ -n $KITTY_WINDOW_ID && -f $config/fastfetch/theme.py ]]; then
+        python3 "$config/fastfetch/theme.py" --refresh
+    fi
+}
+zmodload -F zsh/stat b:zstat
+_azog_colors_stamp=0
+_azog_matugen_watch() {  # re-apply when the wallpaper palette changes
+    local -a stamp
+    zstat -A stamp +mtime -- "$_azog_colors" 2>/dev/null || return
+    (( stamp[1] == _azog_colors_stamp )) && return
+    (( _azog_colors_stamp )) && { _azog_matugen_apply; (( $+functions[_zsh_highlight] )) && typeset -g _ZSH_HIGHLIGHT_PRIOR_BUFFER=; }
+    _azog_colors_stamp=${stamp[1]}
+}
+_azog_matugen_apply
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _azog_matugen_watch
+
+# ── Commands ──────────────────────────────────────────────────────────────────
+(( $+commands[bat] )) && alias cat='bat --paging=never'
+if (( $+commands[eza] )); then
+    alias ls='eza --group-directories-first --icons=auto'
+    alias ll='eza -l --group-directories-first --icons=auto --git'
+    alias la='eza -la --group-directories-first --icons=auto --git'
+    alias lt='eza --tree --level=2 --group-directories-first --icons=auto'
+fi
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh --cmd cd)"
+export BAT_THEME="Catppuccin Mocha"
+export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+
+# Sudo asks for the password in Azog's pill. The real binary still runs and PAM
+# still checks the password; only -A is added, unless stdin or askpass was chosen.
+sudo() {
+    local -x SUDO_ASKPASS=$HOME/.local/bin/azog-sudo-askpass
+    local askpass=-A takes_value=0 argument flags
+    for argument in "$@"; do
+        if (( takes_value )); then takes_value=0; continue; fi
+        case $argument in
+            --) break ;;
+            --stdin|--askpass) askpass= ;;
+            --close-from|--chdir|--group|--host|--prompt|--chroot|--command-timeout|--other-user|--user|--role|--type) takes_value=1 ;;
+            --*) ;;
+            -*)
+                # A value-taking short option consumes the rest of its cluster.
+                flags=${argument%%[CDghpRTUurt]*}
+                [[ $flags == *[AS]* ]] && askpass=
+                [[ $argument =~ '^-[^CDghpRTUurt]*[CDghpRTUurt]$' ]] && takes_value=1 ;;
+            *) break ;;
+        esac
+    done
+    # Validate first for ordinary commands, so long-lived ones (sudo su) start clean.
+    if (( $# )) && [[ $1 != -* ]]; then
+        local -x ISLA_AUTH_ID=$(</proc/sys/kernel/random/uuid)
+        command sudo -A -v
+        local auth=$?
+        command qs -c azog ipc call sudoAuth validated "$ISLA_AUTH_ID" "$auth" >/dev/null 2>&1
+        (( auth )) && return $auth
+        unset ISLA_AUTH_ID
+    fi
+    command sudo ${askpass:+$askpass} "$@"
+}
+
+# Fastfetch in the wallpaper colors; rows appear one by one unless motion is reduced.
+fastfetch() {
+    if (( $# )); then command fastfetch "$@"; return; fi
+    local config=${XDG_CONFIG_HOME:-$HOME/.config} cache=${XDG_CACHE_HOME:-$HOME/.cache}
+    local profile=$config/fastfetch line
+    if [[ -n $KITTY_WINDOW_ID ]] && python3 "$profile/theme.py" --display; then
+        command fastfetch --config "$cache/fastfetch/azog/header.jsonc" --logo none
+    else
+        command fastfetch --config "$profile/header.jsonc" --logo "$profile/azog-header.png"
+    fi
+    if [[ -n $AZOG_REDUCED_MOTION || ! -t 1 ]]; then
+        command fastfetch --config "$profile/config.jsonc"
+    else
+        command fastfetch --config "$profile/config.jsonc" | while IFS= read -r line; do
+            print -r -- "$line"; sleep 0.03
+        done
+    fi
+}
+
+# Welcome only in local, interactive terminals.
+[[ -z $SSH_CONNECTION && -t 1 ]] && (( $+commands[fastfetch] )) && fastfetch
+
+for _azog_path in $HOME/.opencode/bin $HOME/.spicetify; do
+    [[ -d $_azog_path ]] && path+=($_azog_path)
+done
+
+# ── Starship prompt, with Fish's transient prompt: past commands keep only ❯ ──
+if (( $+commands[starship] )); then
+    eval "$(starship init zsh)"
+    _azog_transient_line_init() {
+        emulate -L zsh
+        [[ $CONTEXT == start ]] || return 0
+        while true; do
+            zle .recursive-edit
+            local -i ret=$?
+            [[ $ret == 0 && $KEYS == $'\4' ]] || break
+            [[ -o ignore_eof ]] || exit 0
+        done
+        local saved_prompt=$PROMPT saved_rprompt=$RPROMPT
+        PROMPT='$(starship module character)'
+        RPROMPT=''
+        zle .reset-prompt
+        PROMPT=$saved_prompt
+        RPROMPT=$saved_rprompt
+        if (( ret )); then zle .send-break; else zle .accept-line; fi
+        return ret
+    }
+    zle -N zle-line-init _azog_transient_line_init
+fi
+unset _azog_path

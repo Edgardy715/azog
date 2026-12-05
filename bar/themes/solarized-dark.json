@@ -1,0 +1,24 @@
+{
+  "id": "solarized-dark",
+  "name": "Solarized Dark",
+  "kind": "dark",
+  "credit": "Ethan Schoonover, MIT · github.com/altercation/solarized",
+  "palette": {
+    "background": "#002b36",
+    "surface": "#073642",
+    "low": "#002b36",
+    "high": "#073642",
+    "muted": "#586e75",
+    "foreground": "#93a1a1",
+    "subtle": "#839496",
+    "primary": "#268bd2",
+    "secondary": "#2aa198",
+    "tertiary": "#b58900",
+    "red": "#dc322f",
+    "green": "#859900",
+    "yellow": "#b58900",
+    "magenta": "#d33682",
+    "cyan": "#2aa198"
+  },
+  "wallpapers": "wallpapers/solarized-dark.json"
+}

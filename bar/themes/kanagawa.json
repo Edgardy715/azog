@@ -1,0 +1,24 @@
+{
+  "id": "kanagawa",
+  "name": "Kanagawa",
+  "kind": "dark",
+  "credit": "rebelot, MIT · github.com/rebelot/kanagawa.nvim",
+  "palette": {
+    "background": "#1f1f28",
+    "surface": "#2a2a37",
+    "low": "#16161d",
+    "high": "#363646",
+    "muted": "#54546d",
+    "foreground": "#dcd7ba",
+    "subtle": "#c8c093",
+    "primary": "#7e9cd8",
+    "secondary": "#957fb8",
+    "tertiary": "#98bb6c",
+    "red": "#e82424",
+    "green": "#76946a",
+    "yellow": "#e6c384",
+    "magenta": "#957fb8",
+    "cyan": "#7aa89f"
+  },
+  "wallpapers": "wallpapers/kanagawa.json"
+}

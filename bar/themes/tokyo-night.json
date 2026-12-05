@@ -1,0 +1,24 @@
+{
+  "id": "tokyo-night",
+  "name": "Tokyo Night",
+  "kind": "dark",
+  "credit": "enkia, MIT · github.com/enkia/tokyo-night-vscode-theme",
+  "palette": {
+    "background": "#1a1b26",
+    "surface": "#24283b",
+    "low": "#16161e",
+    "high": "#292e42",
+    "muted": "#414868",
+    "foreground": "#c0caf5",
+    "subtle": "#a9b1d6",
+    "primary": "#7aa2f7",
+    "secondary": "#bb9af7",
+    "tertiary": "#9ece6a",
+    "red": "#f7768e",
+    "green": "#9ece6a",
+    "yellow": "#e0af68",
+    "magenta": "#bb9af7",
+    "cyan": "#7dcfff"
+  },
+  "wallpapers": "wallpapers/tokyo-night.json"
+}
