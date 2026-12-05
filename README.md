@@ -26,7 +26,7 @@ One bead. Connected surfaces. Color taken from your own wallpaper.
 
 <br>
 
-https://github.com/user-attachments/assets/bd231304-5ac4-49b9-bdb0-e454ab448948
+https://github.com/user-attachments/assets/b69e5545-840b-4077-ac89-4e35d90e9393
 
 <sub>The 3-minute take: one recording, no cuts, with sound.</sub>
 
