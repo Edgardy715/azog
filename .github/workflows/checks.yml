@@ -40,6 +40,8 @@ jobs:
           python3 bar/tests/nvidia-launcher.py
           python3 bar/tests/azog-cli.py
           python3 bar/tests/azog-hook.py
+      - name: Update bridge with private remotes and fake package tools
+        run: python3 bar/tests/system-updates.py
       - name: Documentation links
         run: python3 scripts/check-docs.py
       - name: Interface translations

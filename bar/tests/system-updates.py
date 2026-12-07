@@ -132,8 +132,10 @@ class UpdatesTest(unittest.TestCase):
         shutil.copyfile(SOURCE, self.script)
         (self.repo / "scripts").mkdir()
         shutil.copyfile(SOURCE.parents[2] / "scripts/update.sh", self.repo / "scripts/update.sh")
-        (self.repo / "install.sh").write_text(FAKE)
-        (self.repo / "install.sh").chmod(0o755)
+        # update.sh also calls the snapshot helper and the post-update hook.
+        for fake in ("install.sh", "scripts/snapshot.sh", "bar/scripts/azog-hook"):
+            (self.repo / fake).write_text(FAKE)
+            (self.repo / fake).chmod(0o755)
         # Test infrastructure must not make the fixture repository dirty.
         (self.repo / ".git/info/exclude").write_text("bar/\nscripts/\ninstall.sh\n")
         (self.bin / "git").symlink_to(REAL_GIT)
@@ -257,6 +259,9 @@ class UpdatesTest(unittest.TestCase):
         self.assertIn("XDG_DATA_HOME=" + self.env["XDG_DATA_HOME"], unit)
         self.assertEqual(unit[unit.index("--") + 1:], ["bash", str(self.repo / "scripts/update.sh")])
         self.assertIn(["install.sh", "--refresh"], self.calls())
+        names = [call[0] for call in self.calls()]
+        self.assertLess(names.index("snapshot.sh"), names.index("install.sh"))
+        self.assertIn(["azog-hook", "post-update"], self.calls())
 
     def test_shell_refresh_failure_is_not_success(self):
         self.upstream_commit()
@@ -299,21 +304,25 @@ class UpdatesTest(unittest.TestCase):
         self.assertFalse((dotfiles / "remote-file").exists())
         self.assertTrue(linked.is_symlink())
 
-    def test_shell_refuses_tracked_and_untracked_changes(self):
+    def test_shell_refuses_tracked_changes(self):
         self.upstream_commit()
-        for file in ("file", "new-file"):
-            path = self.repo / file
-            old = path.read_text() if path.exists() else None
-            path.write_text("changed")
-            status = updates.shell_check()
-            self.assertTrue(status["dirty"])
-            self.assertEqual(status["blocked"], "dirty")
-            self.assertEqual(status["error"], "")
-            result = self.cli("install", "shell")
-            self.assertEqual(result.returncode, 1)
-            self.assertEqual(self.events(result)[-1]["code"], "blocked")
-            self.assertFalse((self.repo / "remote-file").exists())
-            path.unlink() if old is None else path.write_text(old)
+        (self.repo / "file").write_text("changed")
+        status = updates.shell_check()
+        self.assertTrue(status["dirty"])
+        self.assertEqual(status["blocked"], "dirty")
+        self.assertEqual(status["error"], "")
+        result = self.cli("install", "shell")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(self.events(result)[-1]["code"], "blocked")
+        self.assertFalse((self.repo / "remote-file").exists())
+
+    def test_shell_updates_with_untracked_files(self):
+        self.upstream_commit()
+        (self.repo / "new-file").write_text("mine")
+        self.assertFalse(updates.shell_check()["dirty"])
+        result = self.cli("install", "shell")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.repo / "new-file").read_text(), "mine")
 
     def test_shell_missing_upstream_detached_ahead_diverged(self):
         self.run_git("branch", "--unset-upstream", cwd=self.repo)
