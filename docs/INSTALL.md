@@ -76,6 +76,7 @@ with `nmtui` after its reboot.
 | "Login screen not installed" at the end | The desktop still starts from the console on tty1. Fix the reported cause and run `./azog/install.sh --login-screen`. |
 | A download or build step fails | Run the same command again: every step is safe to repeat and skips what is already done. |
 | The desktop looks plain (square corners, no animations) | Your `hyprland.lua` lacks the starter settings. Move it aside and run `./azog/install.sh --session`. |
+| `pkexec` rejects a correct password (journal: `No session for cookie`) | Seen with polkit 128 on a plain Arch VM image without Azog, so it does not come from Azog. Use `sudo`, or check your polkit packages. |
 | You want your old desktop back | `./azog/install.sh --uninstall`, then reboot. |
 
 ## Dependencies
