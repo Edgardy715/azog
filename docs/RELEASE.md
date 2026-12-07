@@ -1,6 +1,6 @@
 # First standalone release
 
-The repository remains private during preparation. Passing source and installer tests does not certify a fresh graphical desktop or all supported hardware.
+Passing source and installer tests does not certify a fresh graphical desktop or all supported hardware.
 
 ## Packaging gate
 
@@ -8,7 +8,7 @@ The repository remains private during preparation. Passing source and installer 
 - [x] Preserve the runtime paths required by integrations.
 - [x] Keep native plugin sources and exclude machine-specific shared libraries.
 - [x] Document naming, installation, configuration and architecture.
-- [x] Review isolated installer tests and [CI on the private checkout](https://github.com/Edgardy715/azog/actions/runs/43735362017).
+- [x] Review isolated installer tests and CI.
 - [x] Compile Wpscan and all five Rust helpers in isolated output directories.
 
 ## Clean-VM gate

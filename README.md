@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/b69e5545-840b-4077-ac89-4e35d90e9393
 Hence the name and the mark: a drop merging into a bead. The shell is designed as one body rather than a collection of widgets.
 
 > [!NOTE]
-> **Azog is preparing its first standalone release.** The source and the installer are available in this private repository. Hardware coverage and release recordings are still on the [release checklist](docs/RELEASE.md).
+> **Azog 0.1.0 is an early release.** Hardware coverage and release recordings are still on the [release checklist](docs/RELEASE.md).
 
 ## In motion
 
@@ -161,7 +161,7 @@ The installer shows what it will do, asks to continue and offers to reboot. At t
 
 Already on Hyprland? `./install.sh --with-rust` installs only Azog and leaves your packages and config alone. Every option is covered in the [installation guide](docs/INSTALL.md).
 
-While the repository is private, cloning requires access to it. Keep the checkout where you cloned it: the installation links to its source files.
+Keep the checkout where you cloned it: the installation links to its source files.
 
 <details>
 <summary><strong>Daily commands</strong></summary>
