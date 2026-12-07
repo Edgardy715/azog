@@ -97,6 +97,8 @@ export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 # Sudo asks for the password in Azog's pill. The real binary still runs and PAM
 # still checks the password; only -A is added, unless stdin or askpass was chosen.
 sudo() {
+    # Azog removed but this profile kept: plain sudo.
+    [[ -x $HOME/.local/bin/azog-sudo-askpass ]] || { command sudo "$@"; return; }
     local -x SUDO_ASKPASS=$HOME/.local/bin/azog-sudo-askpass
     local askpass=-A takes_value=0 argument flags
     for argument in "$@"; do

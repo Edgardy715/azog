@@ -1,10 +1,28 @@
 #!/usr/bin/python3
 """Bridge sudo's askpass protocol to the Quickshell password pill."""
 
+import getpass
 import os
 import json
 import socket
 import sys
+
+
+def has_terminal() -> bool:
+    try:
+        os.close(os.open("/dev/tty", os.O_RDWR | os.O_NOCTTY))
+        return True
+    except OSError:
+        return False
+
+
+def ask_in_terminal(prompt: str) -> int:
+    try:
+        value = getpass.getpass(prompt.rstrip() + " ")
+    except (EOFError, KeyboardInterrupt, OSError):
+        return 1
+    print(value, flush=True)
+    return 0
 
 
 def main() -> int:
@@ -13,12 +31,20 @@ def main() -> int:
     prompt = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("SUDO_PROMPT", "Password:"))
     prompt = prompt.replace("\n", " ").replace("\r", " ")
 
+    # On a console or over SSH the pill is not in front of you: ask right here.
+    remote = "SSH_CONNECTION" in os.environ or "WAYLAND_DISPLAY" not in os.environ
+    if remote and has_terminal():
+        return ask_in_terminal(prompt)
+
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
             client.settimeout(120)
             try:
                 client.connect(socket_path)
             except OSError:
+                # The shell is not running: the terminal can still ask.
+                if has_terminal():
+                    return ask_in_terminal(prompt)
                 print("Isla: el formulario de contraseña no está disponible; comprueba Quickshell.",
                       file=sys.stderr)
                 return 1

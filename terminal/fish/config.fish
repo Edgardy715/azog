@@ -12,7 +12,7 @@ function __matugen_apply_colors --description "Refresh Fish and Starship colors 
     if test -f $cache_dir/matugen/outputs/colors.fish
         source $cache_dir/matugen/outputs/colors.fish
     end
-    if command python3 $config_dir/starship/matugen.py
+    if test -f $config_dir/starship/matugen.py; and command python3 $config_dir/starship/matugen.py
         set -gx STARSHIP_CONFIG $cache_dir/starship/matugen.toml
     end
     if set -q KITTY_WINDOW_ID; and test -f "$config_dir/fastfetch/theme.py"
@@ -36,6 +36,11 @@ alias cat='bat --paging=never'
 # sudo uses the Quickshell pill as askpass. The real binary is kept and
 # only -A is added, so PAM remains the one validating the password.
 function sudo --wraps /usr/bin/sudo --description 'sudo with the Azog password pill'
+    # Azog removed but this profile kept: plain sudo.
+    if not test -x $HOME/.local/bin/azog-sudo-askpass
+        command /usr/bin/sudo $argv
+        return
+    end
     set -lx SUDO_ASKPASS $HOME/.local/bin/azog-sudo-askpass
     # Respect stdin/explicit askpass options before the command, not its arguments.
     set -l askpass_option -A

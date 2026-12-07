@@ -2,8 +2,10 @@
 """Test the repository askpass and fish wrapper using fake replies and executables."""
 import json
 import os
+import pty
 from pathlib import Path
 import re
+import select
 import shlex
 import socket
 import subprocess
@@ -12,7 +14,7 @@ import threading
 
 repo = Path(__file__).resolve().parents[2]
 askpass = repo / "fish/.local/bin/isla-sudo-askpass"
-fish_config = repo / "fish/.config/fish/config.fish"
+fish_config = repo / "terminal/fish/config.fish"
 
 
 def check(value, label):
@@ -52,7 +54,7 @@ def bridge_case(arguments, reply, expected_code, expected_prompt, tracked=True):
             env.pop("ISLA_AUTH_ID", None)
             if tracked:
                 env["ISLA_AUTH_ID"] = "fixture-operation"
-            result = subprocess.run([str(askpass), *arguments], env=env,
+            result = subprocess.run([str(askpass), *arguments], env=env, start_new_session=True,
                                     capture_output=True, timeout=6)
             server.join(timeout=6)
             check(not server.is_alive() and not failures, "fake bridge server completed")
@@ -74,10 +76,33 @@ bridge_case(["Cancel prompt"], [b"__ISLA_CANCEL__\n"], 1, "Cancel prompt")
 bridge_case(["Disconnected prompt"], [], 1, "Disconnected prompt")
 with tempfile.TemporaryDirectory(prefix="isla-askpass-missing-") as directory:
     missing = subprocess.run([str(askpass)], env=dict(os.environ, XDG_RUNTIME_DIR=directory),
-                             capture_output=True, timeout=5)
+                             capture_output=True, timeout=5, start_new_session=True)
     check(missing.returncode == 1 and not missing.stdout
           and "no está disponible" in missing.stderr.decode(),
           "missing shell reports bridge failure without a password response")
+
+# With a terminal and no pill to show (console, SSH, shell stopped), the helper asks there.
+for label, extra in [("console", {}), ("ssh", {"WAYLAND_DISPLAY": "w", "SSH_CONNECTION": "x"}),
+                     ("stopped shell", {"WAYLAND_DISPLAY": "w"})]:
+    with tempfile.TemporaryDirectory(prefix="isla-askpass-tty-") as directory:
+        env = {key: value for key, value in os.environ.items()
+               if key not in ("WAYLAND_DISPLAY", "SSH_CONNECTION")}
+        env.update(extra, XDG_RUNTIME_DIR=directory)
+        reader, writer = os.pipe()
+        pid, terminal = pty.fork()
+        if pid == 0:
+            os.dup2(writer, 1)
+            os.execve(str(askpass), [str(askpass), "Terminal prompt:"], env)
+        os.close(writer)
+        seen = b""
+        while b"Terminal prompt:" not in seen:
+            check(bool(select.select([terminal], [], [], 5)[0]), f"{label}: prompt shown in terminal")
+            seen += os.read(terminal, 1024)
+        os.write(terminal, b"fixture-response\n")
+        check(os.waitpid(pid, 0)[1] == 0, f"{label}: terminal exit status")
+        check(os.read(reader, 1024) == b"fixture-response\n", f"{label}: terminal response to sudo")
+        os.close(reader)
+        os.close(terminal)
 
 wrapper_match = re.search(r"^function sudo --wraps /usr/bin/sudo.*?^end$",
                           fish_config.read_text(), re.MULTILINE | re.DOTALL)
@@ -99,6 +124,10 @@ if kind == "sudo-fake":
         path = root / name
         path.write_text(executable)
         path.chmod(0o700)
+    helper = root / "home/.local/bin/azog-sudo-askpass"
+    helper.parent.mkdir(parents=True)
+    helper.write_text("#!/bin/sh\n")
+    helper.chmod(0o700)
     wrapper = wrapper_match.group().replace("command /usr/bin/sudo", "command " + shlex.quote(str(root / "sudo-fake")))
     check("command /usr/bin/sudo" not in wrapper, "all sudo calls replaced with fake")
 
@@ -106,7 +135,7 @@ if kind == "sudo-fake":
         log = root / "calls.jsonl"
         log.unlink(missing_ok=True)
         env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
-                   ISLA_TEST_LOG=str(log), ISLA_TEST_VALIDATE=str(validation),
+                   HOME=str(root / "home"), ISLA_TEST_LOG=str(log), ISLA_TEST_VALIDATE=str(validation),
                    ISLA_TEST_COMMAND=str(command))
         env.pop("ISLA_AUTH_ID", None)
         invocation = "sudo " + " ".join(shlex.quote(argument) for argument in arguments)
