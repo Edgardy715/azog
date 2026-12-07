@@ -1,6 +1,6 @@
 # Maintainer: Edgardy715 <104283166+Edgardy715@users.noreply.github.com>
 pkgname=azog
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="A mercury-inspired Quickshell desktop shell for Hyprland"
 arch=('x86_64')

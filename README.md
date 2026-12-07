@@ -41,7 +41,7 @@ https://github.com/user-attachments/assets/b69e5545-840b-4077-ac89-4e35d90e9393
 Hence the name and the mark: a drop merging into a bead. The shell is designed as one body rather than a collection of widgets.
 
 > [!NOTE]
-> **Azog 0.1.0 is an early release.** Hardware coverage and release recordings are still on the [release checklist](docs/RELEASE.md).
+> **Azog 0.1.2 is an early release.** Hardware coverage and release recordings are still on the [release checklist](docs/RELEASE.md).
 
 ## In motion
 
