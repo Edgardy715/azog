@@ -125,6 +125,35 @@ if '-B' in args:
         for root in (self.config, self.cache, self.data, self.state):
             self.assertEqual((root / 'azog/keep').read_text(), 'old data')
 
+    def test_uninstall_restores_gtk_dark_preference(self):
+        mine = self.config / 'gtk-3.0/settings.ini'
+        mine.parent.mkdir(parents=True)
+        original = '[Settings]\ngtk-theme-name=Mine\ngtk-application-prefer-dark-theme=0\n'
+        mine.write_text(original)
+        absent = self.config / 'gtk-4.0/settings.ini'
+        self.run_install('--skip-build')
+        # What the shell writes on a palette change.
+        mine.write_text(original.replace('theme=0', 'theme=1'))
+        absent.parent.mkdir(parents=True)
+        absent.write_text('[Settings]\ngtk-application-prefer-dark-theme=1\n')
+        self.run_install('--refresh', '--skip-build')
+        self.run_install('--uninstall')
+        self.assertEqual(mine.read_text(), original)
+        self.assertFalse(absent.parent.exists())
+
+    def test_uninstall_removes_only_the_gtk_key_it_added(self):
+        plain = self.config / 'gtk-3.0/settings.ini'
+        bare = self.config / 'gtk-4.0/settings.ini'
+        for path, text in ((plain, '[Settings]\ngtk-theme-name=Mine\n'), (bare, '# note\n')):
+            path.parent.mkdir(parents=True)
+            path.write_text(text)
+        self.run_install('--skip-build')
+        plain.write_text('[Settings]\ngtk-application-prefer-dark-theme=1\ngtk-theme-name=Mine\n')
+        bare.write_text('# note\n\n[Settings]\ngtk-application-prefer-dark-theme=1\n')
+        self.run_install('--uninstall')
+        self.assertEqual(plain.read_text(), '[Settings]\ngtk-theme-name=Mine\n')
+        self.assertEqual(bare.read_text(), '# note\n')
+
     def test_changed_owned_link_is_retained_and_uninstall_resumes(self):
         conflict = self.config / 'matugen/config.toml'
         conflict.parent.mkdir(parents=True)

@@ -516,6 +516,43 @@ def prune(folder, stop):
         folder = folder.parent
 
 
+# The one GTK setting Azog rewrites (matugen/generate.py, on every palette change).
+GTK_DARK = re.compile(r'(?m)^gtk-application-prefer-dark-theme\s*=.*(?:\n|$)')
+
+
+def gtk_state(config):
+    """What the GTK settings held before Azog touched them, so uninstall can put it back."""
+    state = []
+    for version in (3, 4):
+        path = config / f'gtk-{version}.0/settings.ini'
+        if path.is_symlink() or path.parent.is_symlink():
+            continue
+        text = path.read_text() if path.is_file() else ''
+        line = GTK_DARK.search(text)
+        state.append({'path': str(path), 'existed': path.is_file(), 'section': '[Settings]' in text,
+                      'line': line.group().rstrip('\n') if line else None})
+    return state
+
+
+def restore_gtk(entries, stop):
+    for entry in entries:
+        path = Path(entry['path'])
+        if path.is_symlink() or path.parent.is_symlink() or not path.is_file():
+            continue
+        text = path.read_text()
+        if entry['line'] is not None:
+            text = GTK_DARK.sub(lambda _: entry['line'] + '\n', text)
+        else:
+            text = GTK_DARK.sub('', text)
+            if not entry['existed'] and text.strip() in ('', '[Settings]'):
+                path.unlink()
+                prune(path.parent, stop)
+                continue
+            if not entry['section']:
+                text = re.sub(r'\n\[Settings\]\n\Z', '', text)
+        path.write_text(text)
+
+
 def remove_session(record):
     """Remove what --session, --login-screen and --fish added, keeping anything you changed since."""
     notes, stop = [], {Path.home(), *roots()}
@@ -578,6 +615,7 @@ def uninstall(record, manifest):
         save(record, manifest)
     if failures:
         raise ValueError('; '.join(failures))
+    restore_gtk(record.get('gtk', []), {Path.home(), *roots()})
     for note in remove_session(record):
         print('  · ' + note)
     manifest.unlink()
@@ -706,6 +744,8 @@ def main():
             raise ValueError('Missing installation: ' + ', '.join(absent))
         print('Installation links and dependencies OK.' + (' Wpscan was not checked.' if args.skip_build else ''))
         return
+    if fresh:  # on a later run the values on disk are already Azog's
+        record['gtk'] = gtk_state(_config)
     STEPS.next('Linking Azog into your home')
     for old, new in migrations:
         new.parent.mkdir(parents=True, exist_ok=True)
