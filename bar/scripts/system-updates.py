@@ -114,6 +114,8 @@ def package_check(command, accepted=(0,), quiet=()):
 
 def shell_check():
     result = dict(blank(), dirty=False, branch="", blocked="")
+    if not (REPO / ".git").exists():  # installed as a system package: the package manager updates it
+        return result
     try:
         result["dirty"] = bool(git("status", "--porcelain", "--untracked-files=no"))
         try:

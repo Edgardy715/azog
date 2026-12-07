@@ -943,7 +943,7 @@ var strings = {
  "Sin resultados. Prueba con otro nombre.": "No results. Try another name.",
  "Sin título": "Untitled",
  "Sistema operativo y aplicaciones de los repositorios oficiales.": "Operating system and apps from the official repositories.",
- "Sistema · CachyOS": "System · CachyOS",
+ "Sistema · Arch": "System · Arch",
  "Solo se muestra cuando UPower informa una batería de laptop presente.": "Only shown when UPower reports a laptop battery.",
  "Soltar la gota · G": "Release the drop · G",
  "Sonido": "Sound",

@@ -359,6 +359,9 @@ def setup_session(config, cache, data, state, wallpaper, fish_login=False, conso
         if saved:
             CREATED[-1]['backup'] = str(saved)
         notes.append(f'Wrote a starter Hyprland config (keyboard layout: {layout})')
+        if (config / 'hypr/hyprland.conf').is_file():
+            notes.append('Your hyprland.conf is still there, but Hyprland 0.57 only reads hyprland.lua: '
+                         'move the settings you want into it')
     elif any(AZOG_REQUIRE.search(line) for line in code):
         pass
     elif re.search(rb'^return\b', current, re.MULTILINE):
@@ -369,6 +372,8 @@ def setup_session(config, cache, data, state, wallpaper, fish_login=False, conso
             file.write(APPEND_HYPR)
         track_append(hypr, APPEND_HYPR)
         notes.append('Enabled Azog in your existing hyprland.lua (backup in the Azog state folder)')
+        notes.append('Azog adds its own shortcuts (Super+S apps, Super+L lock, Super+E files...); where yours '
+                     'use the same keys, both actions run, so remove one of the two')
     idle = config / 'hypr/hypridle.conf'
     check_parents(idle)
     if not exists(idle):
@@ -745,6 +750,9 @@ def main():
         for script in ('build-audio-peak.sh', 'build-cava-helper.sh', 'build-clipboard-list.sh', 'build-bridges.sh'):
             subprocess.run(['sh', str(REPO / 'scripts' / script)], check=True)
         for helper in ('files-helper', 'perf-sampler'):
+            built = REPO / 'bar/services' / helper / 'target/release' / ('azog-' + helper)
+            if built.is_file() and not os.access(REPO / 'bar/services' / helper, os.W_OK):
+                continue  # a system package ships it already built, in a read-only tree
             env = dict(os.environ, CARGO_TARGET_DIR=str(REPO / 'bar/services' / helper / 'target'))
             subprocess.run(['cargo', 'build', '--release', '--locked', '--manifest-path',
                             str(REPO / 'bar/services' / helper / 'Cargo.toml')], env=env, check=True)

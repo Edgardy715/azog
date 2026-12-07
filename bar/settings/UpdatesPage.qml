@@ -150,7 +150,7 @@ ColumnLayout {
             }
             Repeater {
                 model: [
-                    {key: "system", title: I18n.tr("Sistema · CachyOS"), hint: I18n.tr("Sistema operativo y aplicaciones de los repositorios oficiales.")},
+                    {key: "system", title: I18n.tr("Sistema · Arch"), hint: I18n.tr("Sistema operativo y aplicaciones de los repositorios oficiales.")},
                     {key: "aur", title: I18n.tr("Aplicaciones · AUR"), hint: I18n.tr("Paquetes de la comunidad, compilados en tu equipo con paru.")},
                     {key: "flatpak", title: I18n.tr("Aplicaciones · Flatpak"), hint: I18n.tr("Aplicaciones y entornos de ejecución instalados con Flatpak.")},
                     {key: "shell", title: I18n.tr("Azog · Shell"), hint: I18n.tr("Novedades de la rama remota configurada en Git.")}

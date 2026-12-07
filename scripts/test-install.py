@@ -396,7 +396,8 @@ if binary:
         hypr = self.config / 'hypr/hyprland.lua'
         hypr.parent.mkdir(parents=True)
         hypr.write_text('hl.config({ general = { gaps_in = 3 } })')
-        self.run_install('--session', '--skip-build', env=env)
+        result = self.run_install('--session', '--skip-build', env=env)
+        self.assertIn('both actions run', result.stdout)
         text = hypr.read_text()
         self.assertTrue(text.startswith('hl.config({ general = { gaps_in = 3 } })'))
         self.assertEqual(text.count('pcall(require, "azog")'), 1)
@@ -405,6 +406,15 @@ if binary:
         self.run_install('--session', '--skip-build', env=env)
         self.assertEqual(hypr.read_text().count('pcall(require, "azog")'), 1)
         self.assertFalse((self.home / 'sudo.log').exists())
+
+    def test_session_points_hyprland_conf_users_to_lua(self):
+        env = self.prepare_full()
+        conf = self.config / 'hypr/hyprland.conf'
+        conf.parent.mkdir(parents=True)
+        conf.write_text('monitor = , preferred, auto, 1\n')
+        result = self.run_install('--session', '--skip-build', env=env)
+        self.assertEqual(conf.read_text(), 'monitor = , preferred, auto, 1\n')
+        self.assertIn('only reads hyprland.lua', result.stdout)
 
     def test_session_replaces_hyprland_generated_config(self):
         env = self.prepare_full()

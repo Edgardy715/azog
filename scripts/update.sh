@@ -2,6 +2,7 @@
 # Update the source checkout, then rebuild its local native module and links.
 set -euo pipefail
 repo="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+git -C "$repo" rev-parse --git-dir >/dev/null 2>&1 || { echo 'Azog was installed as a package: update it with your package manager, then run azog-install --refresh --with-rust.' >&2; exit 1; }
 [[ -z "$(git -C "$repo" status --porcelain --untracked-files=no)" ]] || { echo 'Commit or stash local changes before updating.' >&2; exit 1; }
 # Keep installed native helpers in step with their source without requiring Rust on a base install.
 data_root="${XDG_DATA_HOME:-$HOME/.local/share}"

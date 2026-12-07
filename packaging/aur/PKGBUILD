@@ -1,0 +1,60 @@
+# Maintainer: Edgardy715 <104283166+Edgardy715@users.noreply.github.com>
+pkgname=azog
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="A mercury-inspired Quickshell desktop shell for Hyprland"
+arch=('x86_64')
+url="https://github.com/Edgardy715/azog"
+license=('MIT')
+depends=(
+    # azog-install builds a few native helpers for each user
+    base-devel cmake ninja rust git python
+    'hyprland>=0.57' hypridle hyprlock quickshell xdg-desktop-portal-hyprland xdg-desktop-portal-gtk
+    qt6-base qt6-declarative qt6-svg qt6-wayland qt6-5compat
+    matugen awww imagemagick jq playerctl wl-clipboard cliphist cava grim slurp
+    pipewire pipewire-pulse wireplumber libpulse
+    networkmanager brightnessctl power-profiles-daemon upower bluez bluez-utils udisks2
+    libnotify polkit xdg-utils util-linux fontconfig adwaita-icon-theme ttf-jetbrains-mono-nerd
+)
+optdepends=(
+    'sddm: Azog login screen'
+    'kitty: terminal used by the starter config'
+    'firefox: browser used by the starter config'
+    'inter-font: font of the login screen'
+    'noto-fonts: wider language coverage'
+    'noto-fonts-emoji: emoji'
+    'ffmpegthumbnailer: video thumbnails'
+    'pacman-contrib: pending updates in the shell'
+    'gnome-keyring: password storage'
+    'rtkit: realtime audio'
+    'fish: Azog terminal profile'
+    'starship: prompt of the terminal profile'
+    'fastfetch: welcome of the terminal profile'
+)
+options=('!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$pkgname-$pkgver"
+    for helper in files-helper perf-sampler; do
+        CARGO_TARGET_DIR="$PWD/bar/services/$helper/target" \
+            cargo build --release --locked --manifest-path "bar/services/$helper/Cargo.toml"
+    done
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    local dest="$pkgdir/usr/share/$pkgname"
+    install -d "$dest" "$pkgdir/usr/bin"
+    cp -a assets bar fish hypr matugen migrations rust scripts sddm terminal wpscan install.sh "$dest/"
+    # Of the cargo output, only the two binaries are wanted.
+    for helper in files-helper perf-sampler; do
+        rm -rf "$dest/bar/services/$helper/target"
+        install -Dm755 "bar/services/$helper/target/release/azog-$helper" \
+            "$dest/bar/services/$helper/target/release/azog-$helper"
+    done
+    printf '#!/bin/sh\nexec /usr/share/azog/install.sh "$@"\n' > "$pkgdir/usr/bin/azog-install"
+    chmod 755 "$pkgdir/usr/bin/azog-install"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
